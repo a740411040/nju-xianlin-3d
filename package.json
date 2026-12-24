@@ -1,0 +1,19 @@
+{
+  "name": "nju-xianlin-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "南京大学仙林校区 3D 校园展示（Three.js + OSM 真实轮廓 + 地标精修）",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5178",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5178"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^6.4.6"
+  }
+}

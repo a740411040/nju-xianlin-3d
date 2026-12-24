@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#511945" />
+  <title>南京大学仙林校区 · 三维漫游</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236a1b5c'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='serif'>南</text></svg>" />
+</head>
+<body>
+  <main id="app" data-mode="orbit">
+    <canvas id="scene-canvas" tabindex="0" aria-label="仙林校区三维场景"></canvas>
+    <div id="labels-layer"></div>
+    <header id="identity" class="glass">
+      <div class="seal" aria-hidden="true">南</div>
+      <div><h1>南京大学<span>仙林校区</span></h1><p>NANJING UNIVERSITY</p></div>
+      <button id="btn-home" title="回到中轴全景" aria-label="回到中轴全景"></button>
+    </header>
+    <nav class="tools glass" aria-label="场景工具">
+      <button id="btn-time" data-drawer="atmosphere" aria-label="时间与天气" title="时间与天气"><i data-icon="sun"></i><span id="time-readout">10:20</span></button>
+      <button id="btn-tour" title="自动巡游"><i data-icon="play"></i><span id="tour-text">自动巡游</span></button>
+      <button id="btn-settings" data-drawer="settings" class="icon-only" title="更多工具与帮助" aria-label="更多工具与帮助"><i data-icon="more"></i></button>
+    </nav>
+    <div id="nav-status" class="glass hidden">
+      <i data-icon="arrow" id="nav-arrow"></i>
+      <div><strong id="nav-title"></strong><small id="nav-detail"></small></div>
+      <button id="btn-nav-cancel" aria-label="结束导航" title="结束导航"><i data-icon="close"></i></button>
+    </div>
+    <section id="room-bar" class="glass hidden">
+      <i data-icon="door"></i><div><strong id="room-title"></strong><small>室内布局示意</small></div>
+      <button id="btn-exit-room">回到室外</button>
+    </section>
+    <section id="place-card" class="glass hidden" aria-live="polite">
+      <div class="spread">
+        <span class="eyebrow" id="place-tag"></span>
+        <button id="btn-place-close" class="icon-only" aria-label="收起地点详情"><i data-icon="close"></i></button>
+      </div>
+      <h2 id="place-title"></h2>
+      <p id="place-desc"></p>
+      <button id="place-expand" class="text-button">展开介绍</button>
+      <div class="place-actions">
+        <button id="btn-place-nav" class="solid"><i data-icon="route"></i>导航</button>
+        <button id="btn-place-focus"><i data-icon="pin"></i>到附近</button>
+        <button id="btn-place-inside"><i data-icon="door"></i>入内参观</button>
+      </div>
+    </section>
+    <aside id="drawer" class="glass hidden" aria-label="探索面板">
+      <div class="spread drawer-head"><h2 id="panel-heading">校园地点</h2><button class="icon-only" id="close-drawer" aria-label="关闭面板"><i data-icon="close"></i></button></div>
+      <section id="panel-places" class="panel">
+        <label class="search"><i data-icon="search"></i><input id="place-search" type="search" placeholder="搜索建筑、食堂或景点" autocomplete="off" aria-label="搜索校园地点" /></label>
+        <div class="segments filters" id="place-filters" role="group" aria-label="地点分类">
+          <button data-filter="all" class="active">精选</button><button data-filter="inside">可进入</button><button data-filter="study">教学</button><button data-filter="life">生活</button><button data-filter="outdoor">景观</button>
+        </div>
+        <div class="result-list" id="views-bar" aria-label="校园地点"></div>
+      </section>
+      <section id="panel-atmosphere" class="panel" hidden>
+        <div class="spread"><h3>校园时间</h3><output id="clock-value" for="time-range">10:20</output></div>
+        <input type="range" id="time-range" min="0" max="1439" step="1" aria-label="校园时间" />
+        <div class="segments lights"><button data-light="day">晴日</button><button data-light="dusk">黄昏</button><button data-light="night">夜景</button></div>
+        <label class="switch-row"><span>昼夜循环<small>8 分钟体验一天</small></span><input type="checkbox" id="clock-cycle" /></label>
+        <h3>季节</h3>
+        <div class="segments" id="seasons"><button data-season="spring">春</button><button data-season="summer">夏</button><button data-season="autumn">秋</button><button data-season="winter">冬</button></div>
+        <h3>天气</h3>
+        <div class="segments" id="weather"><button data-weather="clear"><i data-icon="sun"></i>晴</button><button data-weather="rain"><i data-icon="rain"></i>雨</button><button data-weather="snow"><i data-icon="snow"></i>雪</button></div>
+      </section>
+      <section id="panel-settings" class="panel" hidden>
+        <div class="preferences">
+          <button id="btn-labels" class="switch-row" aria-pressed="true"><span><i data-icon="pin"></i>地标标注</span><b></b></button>
+          <button id="btn-sound" class="switch-row" aria-pressed="false"><span><i data-icon="sound"></i>环境音</span><b></b></button>
+          <button id="btn-fullscreen"><i data-icon="full"></i><span>全屏浏览</span></button>
+          <button id="btn-shot"><i data-icon="camera"></i>保存截图</button>
+          <button id="btn-export"><i data-icon="box"></i><span id="export-text">导出校园 GLB</span></button>
+        </div>
+        <h3>画质</h3>
+        <div class="segments"><button data-quality="auto">自动</button><button data-quality="low">流畅</button><button data-quality="medium">均衡</button><button data-quality="high">精细</button></div>
+        <details id="help"><summary>操作指南</summary>
+          <p>鸟瞰时拖动旋转，右键平移，滚轮缩放。触屏双指可平移、缩放。选择地点后可直接前往、导航或参观室内。</p>
+          <p>漫游时拖动画面转向，WASD 或方向键移动，Shift 加速，骑行时空格刹车。飞行用空格上升、Ctrl 下降。按 E 互动，M 展开地图，Esc 返回。</p>
+          <p>触屏用左摇杆移动、右侧滑动转向。室内和校外街景为示意，导航仅供虚拟漫游。GLB 保存静态校园，不含人物、天气和室内。</p>
+        </details>
+        <div class="credit">轮廓数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · ODbL<br>参考南大资产处 2025 导示图 · 地标程序化建模</div>
+      </section>
+    </aside>
+    <div id="hover-tip" class="hidden"></div>
+    <section id="map-shell" class="glass" aria-label="校园小地图">
+      <button id="map-toggle" aria-label="展开校园地图" title="校园地图 · M">
+        <canvas id="minimap" width="350" height="350"></canvas>
+        <span class="north">N</span><i data-icon="expand"></i>
+      </button>
+      <div class="map-caption"><span id="location">仙林校区</span><span id="speed"></span></div>
+      <div id="map-extras"><span>点选地图上的位置</span><button id="btn-map-route" class="solid" disabled>导航到这里</button></div>
+      <button id="map-close" class="icon-only" title="关闭地图" aria-label="关闭地图"><i data-icon="close"></i></button>
+    </section>
+    <div id="compass" class="glass"><i data-icon="compass"></i><span>北</span></div>
+    <div id="joystick"><i></i></div>
+    <div id="touch-actions">
+      <button data-hold="sprint">加速</button><button data-hold="brake">刹车</button>
+      <button data-hold="up">上升</button><button data-hold="down">下降</button>
+    </div>
+    <button id="interact" class="solid hidden"><kbd>E</kbd><span></span></button>
+    <div class="dock glass" id="dock" role="group" aria-label="探索方式">
+      <button id="btn-places" data-drawer="places" title="地点与搜索"><i data-icon="search"></i><span>找地点</span></button>
+      <em></em>
+      <button data-mode="orbit" class="active" title="全校鸟瞰"><i data-icon="orbit"></i><span>鸟瞰</span></button>
+      <button data-mode="walk" title="步行漫游"><i data-icon="walk"></i><span>步行</span></button>
+      <button data-mode="bike" title="骑行漫游"><i data-icon="bike"></i><span>骑行</span></button>
+      <button data-mode="fly" title="自由飞行"><i data-icon="fly"></i><span>飞行</span></button>
+    </div>
+    <div id="toast" class="glass hidden" role="status"></div>
+    <section id="loading" class="loading-screen">
+      <div class="loading-inner">
+        <div class="seal">南</div>
+        <h2>南京大学仙林校区</h2>
+        <div class="progress-track"><div id="loading-bar"></div></div>
+        <p id="loading-step" role="status">正在读取校园地图…</p>
+        <button class="hidden" id="retry">重新加载</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
