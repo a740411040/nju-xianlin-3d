@@ -1,7 +1,7 @@
 <div align="center">
 <p>简体中文 · <a href="README.en.md">English</a></p>
-<img src="screenshots/south-gate.png" alt="仙林校区 3D 场景中的南大门" width="100%">
-<h1>南京大学仙林校区 3D</h1>
+<img src="screenshots/aerial.png" alt="仙林校区 3D 场景鸟瞰" width="100%">
+><h1>南京大学仙林校区 3D</h1>
 <p><strong>从一张校园全景，走进一段可以自由探索的仙林之旅。</strong></p>
 <p>Three.js · OpenStreetMap · Vite</p>
 <p><a href="#快速开始">快速开始</a> · <a href="#探索校园">探索校园</a> · <a href="#操作指南">操作指南</a> · <a href="#项目结构">项目结构</a></p>

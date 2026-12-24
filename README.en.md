@@ -1,7 +1,7 @@
 <div align="center">
 <p><a href="README.md">简体中文</a> · English</p>
-<img src="screenshots/south-gate.png" alt="South gate in the Xianlin Campus 3D scene" width="100%">
-<h1>Nanjing University Xianlin Campus 3D</h1>
+<img src="screenshots/aerial.png" alt="Aerial view of the Xianlin Campus 3D scene" width="100%">
+><h1>Nanjing University Xianlin Campus 3D</h1>
 <p><strong>From a campus panorama to a freely explorable journey through Xianlin.</strong></p>
 <p>Three.js · OpenStreetMap · Vite</p>
 <p><a href="#getting-started">Getting started</a> · <a href="#explore">Explore</a> · <a href="#controls">Controls</a> · <a href="#project-structure">Project structure</a></p>
